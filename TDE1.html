@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Funções em JavaScript</title>
+</head>
+<body>
+    <h1>Atividade – Funções em JS</h1>
+
+    <script>
+        function soma(a, b) {
+            return a + b;
+        }
+
+        function subtrair(a, b) {
+            return a - b;
+        }
+
+        function multiplicar(a, b) {
+            return a * b;
+        }
+
+        function dividir(a, b) {
+            return b !== 0 ? a / b : "Erro: divisão por zero!";
+        }
+
+        console.log("Soma:", soma(5, 3));
+        console.log("Subtração:", subtrair(10, 4));
+        console.log("Multiplicação:", multiplicar(6, 7));
+        console.log("Divisão:", dividir(20, 4));
+
+        const numeros = [10, 15, 20, 3, 7, 8, 12];
+
+        const pares = numeros.filter(function(n) {
+            return n % 2 === 0;
+        });
+
+        console.log("Números pares:", pares);
+
+        const media = arr => arr.reduce((soma, n) => soma + n, 0) / arr.length;
+
+        console.log("Média:", media(numeros));
+
+        const dobrar = x => x * 2;
+        console.log("Dobrar 5:", dobrar(5));
+
+        function executarOperacao(a, b, callback) {
+            return callback(a, b);
+        }
+
+        console.log("Callback (multiplicação):", executarOperacao(4, 6, multiplicar));
+        console.log("Callback (soma):", executarOperacao(2, 9, soma));
+    </script>
+
+</body>
+</html>
